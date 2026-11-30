@@ -4,7 +4,7 @@ class Node(var data: Int) {
     var next: Node? = null
 }
 
-class SinglyLinkedList {
+class LinkedList {
     private var head: Node? = null
 
     // 1. Add a node at the end of the list - O(n)

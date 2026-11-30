@@ -1,10 +1,10 @@
-import linkedlist.SinglyLinkedList
-import searching.SearchingProgram
+import linkedlist.LinkedList
+import search_and_sort.SearchAndSortProgram
 import strings.StringsProgram
 
 fun main() {
 
-    val programs = SearchingProgram()
+    val programs = SearchAndSortProgram()
 
     val nums = intArrayOf(3, 9, 10, 27, 38, 43, 82)
 
@@ -16,7 +16,7 @@ fun main() {
     println(stringsProgram.nonRepeatingLongSubStringChar(s))
 
 
-    val list = SinglyLinkedList()
+    val list = LinkedList()
 
     list.append(10)
     list.append(20)

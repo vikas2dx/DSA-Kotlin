@@ -7,14 +7,14 @@ time/space complexity, and clear algorithmic explanations.
 
 Click any package below to jump directly to its source folder in the repository:
 
-| Topic           | Directory                        | Key Implementations                                                  |
-|:----------------|:---------------------------------|:---------------------------------------------------------------------|
-| **Arrays**      | [`src/arrays`](src/arrays)       | Array manipulation and traversal problems                            |
-| **Basic**       | [`src/basic`](src/basic)         | Foundational programming and math concepts                           |
-| **Searching**   | [`src/searching`](src/searching) | Binary Search (`SearchingProgram.kt`)                                |
-| **Sorting**     | [`src/sorting`](src/sorting)     | Bubble Sort, Merge Sort                                              |
-| **Strings**     | [`src/strings`](src/strings)     | Longest Substring Without Repeating Characters (`StringsProgram.kt`) |
-| **Entry Point** | [`src/Main.kt`](src/Main.kt)     | Main runner file for testing implementations                         |
+| Topic           | Directory                                    |
+|:----------------|:---------------------------------------------|
+| **Arrays**      | [`src/arrays`](src/arrays)                   |
+| **Basic**       | [`src/basic`](src/basic)                     |
+| **Searching**   | [`src/search_and_sort`](src/search_and_sort) |
+| **Sorting**     | [`src/sorting`](src/sorting)                 |
+| **Strings**     | [`src/strings`](src/strings)                 |
+| **Entry Point** | [`src/Main.kt`](src/Main.kt)                 |
 
 ---
 
@@ -23,11 +23,12 @@ Click any package below to jump directly to its source folder in the repository:
 ```text
 DSA-Kotlin/
 ├── src/
-│   ├── arrays/       # Array manipulation and traversal problems
-│   ├── basic/        # Foundational programming and math concepts
-│   ├── searching/    # Binary search and search variations
-│   ├── sorting/      # Comparison and divide-and-conquer sorting algorithms
-│   ├── strings/      # String processing and sliding window techniques[cite: 1]
-│   └── Main.kt       # Entry point for running and testing implementations[cite: 1]
-├── .gitignore[cite: 1]
-└── DSA-Kotlin.iml[cite: 1]
+│   ├── arrays/              # Array manipulation and traversal problems
+│   ├── basic/               # Foundational programming and math concepts
+│   ├── search_and_sort/     # Binary search and search variations
+│   ├── sorting/             # Comparison and divide-and-conquer sorting algorithms
+│   ├── strings/             # String processing and sliding window techniques
+│   └── Main.kt              # Entry point for running and testing implementations
+├── .gitignore
+└── DSA-Kotlin.iml
+```
