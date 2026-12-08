@@ -1,63 +1,86 @@
 package linkedlist
 
-class Node(var data: Int) {
-    var next: Node? = null
-}
+class LinkedList(value: Int) {
 
-class LinkedList {
+    class Node(var value: Int) {
+        var next: Node? = null
+    }
+
     private var head: Node? = null
+    private var tail: Node? = null
+    private var length: Int = 0
 
-    // 1. Add a node at the end of the list - O(n)
-    fun append(data: Int) {
-        val newNode = Node(data)
-        if (head == null) {
+    init {
+        val newNode = Node(value)
+        head = newNode
+        tail = newNode
+        length = 1
+    }
+
+    // Helper: Get node at a specific index - O(n)
+    fun get(index: Int): Node? {
+        if (index < 0 || index >= length) return null
+        var temp = head
+        for (i in 0 until index) {
+            temp = temp?.next
+        }
+        return temp
+    }
+
+    // 1. Add a node at the end of the list - O(1) using tail
+    fun append(value: Int) {
+        val newNode = Node(value)
+        if (length == 0) {
             head = newNode
-            return
+            tail = newNode
+        } else {
+            tail?.next = newNode
+            tail = newNode
         }
-
-        var current = head
-        while (current?.next != null) {
-            current = current.next
-        }
-        current?.next = newNode
+        length++
     }
 
     // 2. Add a node at the beginning of the list - O(1)
-    fun prepend(data: Int) {
-        val newNode = Node(data)
-        newNode.next = head
-        head = newNode
+    fun prepend(value: Int) {
+        val newNode = Node(value)
+        if (length == 0) {
+            head = newNode
+            tail = newNode
+        } else {
+            newNode.next = head
+            head = newNode
+        }
+        length++
     }
 
-    // 3. Delete the first node with the given value - O(n)
-    fun delete(target: Int) {
-        if (head == null) return
+    // 3. Insert a node at a specific index - O(n)
+    fun insert(index: Int, value: Int): Boolean {
+        if (index < 0 || index > length) return false
 
-        // If the head itself holds the value to be deleted
-        if (head?.data == target) {
-            head = head?.next
-            return
+        if (index == 0) {
+            prepend(value)
+            return true
+        }
+        if (index == length) {
+            append(value)
+            return true
         }
 
-        var current = head
-        while (current?.next != null && current.next?.data != target) {
-            current = current.next
-        }
-
-        // Bypass the target node if found
-        if (current?.next != null) {
-            current.next = current.next?.next
-        }
+        val newNode = Node(value)
+        val temp = get(index - 1)
+        newNode.next = temp?.next
+        temp?.next = newNode
+        length++
+        return true
     }
 
     // 4. Print the entire list - O(n)
     fun printList() {
         var current = head
         while (current != null) {
-            print("${current.data} -> ")
+            print("${current.value} -> ")
             current = current.next
         }
         println("null")
     }
 }
-
